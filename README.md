@@ -30,7 +30,7 @@ This MCP server is a middle layer that sits between an MCP client (which handles
 
 - **Model Context Protocol (MCP) Compliant:** Follows the MCP standard for AI-to-tool communication.
 - **AI Tool Exposure:** Exposes e-commerce functions as well-defined tools for an LLM.
-- **Powered by Spring AI:** Leverages the powerful spring-ai-starter-mcp-server for robust implementation.
+- **Powered by Spring AI:** Leverages the powerful spring-ai-starter-mcp-server for implementation.
 - **Dual Transport Support:** Can be run in two modes:
 	- **STDIO:** For local interaction with clients like Claude Desktop.
 		- **HTTP (SSE):** For network-based interaction with clients like Postman or custom gateways.
@@ -66,10 +66,7 @@ This server can be run in two modes, configured in `application.properties`. You
 ### 1. Running in HTTP Mode
 
 - **Recommended for connecting to Postman or your custom MCP Client Gateway.**
-- **Configuration:**
 
-	Set `spring.ai.mcp.server.transport-type=HTTP`
-	Set `spring.main.web-application-type=servlet`
 - **Run:**
 
 ```cmd
@@ -83,6 +80,7 @@ This server can be run in two modes, configured in `application.properties`. You
 - **For local use with clients like Claude Desktop.**
 - **Configuration:**
 	- Set `spring.main.web-application-type=none`
+	- Set 'spring.main.banner-mode=off'
 - **Run:**
 
 ```cmd
@@ -145,7 +143,6 @@ Contributions are welcome! To contribute:
 
 - Fork the repository and create a feature branch
 - Follow standard Java and Spring Boot coding conventions
-- Write clear commit messages (e.g., `feat: add product endpoint`)
 - Submit pull requests with a description of changes
 - Report bugs or request features via GitHub Issues
 
